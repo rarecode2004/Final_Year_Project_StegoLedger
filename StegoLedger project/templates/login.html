@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>AI Login</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(120deg, #667eea, #764ba2);
+        font-family: "Segoe UI";
+        overflow: hidden;
+      }
+
+      /* animated background */
+
+      body::before {
+        content: "";
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, #ffffff33, transparent);
+        top: -200px;
+        left: -200px;
+      }
+
+      body::after {
+        content: "";
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, #ffffff22, transparent);
+        bottom: -200px;
+        right: -200px;
+      }
+
+      /* glass card */
+
+      .glass-card {
+        backdrop-filter: blur(15px);
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 40px;
+        width: 380px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        color: white;
+      }
+
+      /* inputs */
+
+      .form-control {
+        background: rgba(255, 255, 255, 0.15);
+        border: none;
+        color: white;
+      }
+
+      .form-control::placeholder {
+        color: #ddd;
+      }
+
+      .form-control:focus {
+        background: rgba(255, 255, 255, 0.2);
+        box-shadow: none;
+        color: white;
+      }
+
+      /* button */
+
+      .btn-login {
+        background: linear-gradient(135deg, #00f2fe, #4facfe);
+        border: none;
+        font-weight: 600;
+      }
+
+      .btn-login:hover {
+        opacity: 0.9;
+      }
+
+      /* title */
+
+      .login-title {
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+
+      .social-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 5px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="glass-card">
+      <h3 class="text-center login-title mb-4">🤖 AI System Login</h3>
+
+      <form action="/login" method="post">
+        {% if error %}
+
+        <div class="alert alert-danger text-center">{{error}}</div>
+
+        {% endif %}
+
+        <div class="mb-3">
+          <input
+            type="email"
+            class="form-control"
+            placeholder="Email address"
+            name="email"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <input
+            type="password"
+            class="form-control"
+            placeholder="Password"
+            name="password"
+            required
+          />
+        </div>
+
+        <div class="d-grid">
+          <button class="btn btn-login btn-lg">
+            <i class="fa fa-sign-in-alt"></i>
+            Login
+          </button>
+        </div>
+
+        <p class="text-center mt-3">
+          Don't have an account?
+
+          <a href="/insertusers" class="text-warning"> Register </a>
+        </p>
+      </form>
+
+      <hr class="text-light" />
+
+      <div class="text-center">
+        <p>Login with</p>
+
+        <div class="d-flex justify-content-center">
+          <div class="social-btn bg-primary">
+            <i class="fab fa-facebook-f"></i>
+          </div>
+
+          <div class="social-btn bg-info">
+            <i class="fab fa-twitter"></i>
+          </div>
+
+          <div class="social-btn bg-danger">
+            <i class="fab fa-google"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
